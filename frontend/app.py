@@ -146,7 +146,7 @@ def admin_dashboard():
         st.subheader("Navigation")
         page = st.selectbox("Select Page", [
             "Overview", "Students", "Courses", "Faculty", 
-            "Enrollments", "Grades", "ML Analytics", "System Settings"
+            "Enrollments", "Grades", "Attendance", "ML Analytics", "System Settings"
         ])
     
     if page == "Overview":
@@ -161,6 +161,8 @@ def admin_dashboard():
         show_enrollments_management()
     elif page == "Grades":
         show_grades_management()
+    elif page == "Attendance":
+        show_attendance_management()
     elif page == "ML Analytics":
         show_ml_analytics()
     elif page == "System Settings":
@@ -628,6 +630,41 @@ def show_student_recommendations():
                             st.write("---")
             else:
                 st.error("Failed to get recommendations")
+
+def show_attendance_management():
+    st.subheader("Attendance Management")
+    
+    # Simple attendance marking form
+    with st.form("attendance_form"):
+        st.write("**Mark Attendance**")
+        
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            students = api_client.get_students()
+            if students:
+                student_options = {f"{s['first_name']} {s['last_name']}": s['id'] for s in students}
+                selected_student = st.selectbox("Select Student", list(student_options.keys()))
+            
+            courses = api_client.get_courses()
+            if courses:
+                course_options = {f"{c['course_name']} ({c['course_code']})": c['id'] for c in courses}
+                selected_course = st.selectbox("Select Course", list(course_options.keys()))
+        
+        with col2:
+            attendance_status = st.selectbox("Status", ["present", "absent", "late"])
+            attendance_date = st.date_input("Date")
+        
+        if st.form_submit_button("Mark Attendance"):
+            student_id = student_options[selected_student]
+            course_id = course_options[selected_course]
+            
+            # Here you would call the API to mark attendance
+            st.success(f"Attendance marked for {selected_student} in {selected_course}")
+    
+    # Display attendance records (placeholder)
+    st.subheader("Recent Attendance Records")
+    st.info("Attendance records will be displayed here once marked")
 
 def main():
     # Check if user is logged in

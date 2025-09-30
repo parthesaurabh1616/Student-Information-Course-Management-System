@@ -6,7 +6,7 @@ import uvicorn
 
 from app.core.config import settings
 from app.core.database import get_db
-from app.api import auth, students, courses, enrollments, grades, admin
+from app.api import auth, students, courses, enrollments, grades, admin, attendance
 from app.core.security import verify_token
 
 app = FastAPI(
@@ -34,6 +34,7 @@ app.include_router(courses.router, prefix="/api/courses", tags=["Courses"])
 app.include_router(enrollments.router, prefix="/api/enrollments", tags=["Enrollments"])
 app.include_router(grades.router, prefix="/api/grades", tags=["Grades"])
 app.include_router(admin.router, prefix="/api/admin", tags=["Admin"])
+app.include_router(attendance.router, prefix="/api/attendance", tags=["Attendance"])
 
 # Include ML router
 from app.api import ml_models
